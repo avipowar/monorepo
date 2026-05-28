@@ -2,6 +2,8 @@ import Image, { type ImageProps } from "next/image";
 import { Button } from "@repo/ui/button";
 import styles from "./page.module.css";
 
+import { formatdate } from "@myrepo/utils";
+
 type Props = Omit<ImageProps, "src"> & {
   srcLight: string;
   srcDark: string;
@@ -14,6 +16,7 @@ const ThemeImage = (props: Props) => {
     <>
       <Image {...rest} src={srcLight} className="imgLight" />
       <Image {...rest} src={srcDark} className="imgDark" />
+      <p>{formatdate(new Date(), "MM/dd/yyyy")}</p>
     </>
   );
 };
@@ -36,6 +39,7 @@ export default function Home() {
             Get started by editing <code>apps/docs/app/page.tsx</code>
           </li>
           <li>Save and see your changes instantly.</li>
+          <p>{formatdate(new Date(), "MM/dd/yyyy")}</p>
         </ol>
 
         <div className={styles.ctas}>
